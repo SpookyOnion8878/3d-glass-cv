@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spooky Onion — 3D Portfolio</title>
+    <meta name="description" content="Spooky Onion — an immersive 3D CV. Senior full-stack developer crafting atmospheric web experiences with Three.js and FastAPI.">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta property="og:title" content="Spooky Onion — 3D Portfolio">
+    <meta property="og:description" content="An immersive 3D interactive CV. Drag to rotate, click a card to explore.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧅</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="onion-loader">🧅</div>
+            <p class="loader-text">Peeling layers...</p>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <canvas id="three-canvas"></canvas>
+
+    <div id="card-labels"></div>
+
+    <nav id="main-nav">
+        <div class="nav-brand">
+            <span class="brand-emoji">🧅</span>
+            <span class="brand-name">Spooky Onion</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about" data-section="about" class="nav-link active">About</a></li>
+            <li><a href="#skills" data-section="skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" data-section="experience" class="nav-link">Experience</a></li>
+            <li><a href="#education" data-section="education" class="nav-link">Education</a></li>
+            <li><a href="#projects" data-section="projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" data-section="contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button id="nav-toggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <main id="content-panel" role="dialog" aria-modal="true" aria-label="CV section panel" aria-hidden="true">
+        <button id="panel-close" aria-label="Close panel">&times;</button>
+        <div id="panel-body"></div>
+    </main>
+
+    <div id="hud">
+        <div class="hud-hint">
+            <span class="hint-key">Drag</span> to rotate
+            <span class="hint-sep">·</span>
+            <span class="hint-key">Scroll</span> to zoom
+            <span class="hint-sep">·</span>
+            <span class="hint-key">Click</span> a card to explore
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="/js/app.js"></script>
+    <noscript>
+        <div style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0a0a0f; color: #e8e6f0; font-family: sans-serif; text-align: center; padding: 2rem;">
+            <p>This portfolio requires JavaScript to render the 3D experience.<br>Please enable JavaScript and reload the page.</p>
+        </div>
+    </noscript>
+</body>
+</html>
