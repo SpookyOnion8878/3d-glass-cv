@@ -1,187 +1,117 @@
-# Spooky Onion — 3D Interactive CV
+# Evidence-Backed 3D Project Portfolio
 
-An immersive 3D portfolio website for **Spooky Onion**, featuring a floating card interface powered by Three.js and a FastAPI backend serving CV data via REST API.
+An interactive Three.js portfolio backed by a FastAPI API. The portfolio content is derived from three local repositories rather than fictional biography or employment claims:
 
-![Theme](https://img.shields.io/badge/theme-dark%20atmospheric-9b59b6)
-![Python](https://img.shields.io/badge/python-3.11+-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-green)
-![Three.js](https://img.shields.io/badge/Three.js-r170-orange)
+- **Konstruk AI** — AI-assisted construction progress, verification, reporting, and milestone invoicing
+- **TalentFlow** — multi-tenant contractor operations with guarded AI agents and company-context RAG
+- **Alpha LP Dashboard** — multi-chain DeFi ingestion, real-yield scoring, wallet intelligence, simulations, and delivery APIs
 
-## Features
+## Data policy
 
-- **Interactive 3D Scene** — Six floating CV section cards orbit a central wireframe core, with particle effects and atmospheric fog
-- **REST API** — FastAPI backend with typed, validated Pydantic models serving profile, skills, experience, education, projects, and contact data
-- **Slide-out Content Panel** — Click any 3D card or nav link to view detailed section content (keyboard accessible, focus-managed dialog)
-- **Dark Atmospheric UI** — Purple/red accent theme with glassmorphism panels and smooth animations (respects `prefers-reduced-motion`)
-- **Responsive Design** — Mobile-friendly navigation, full-width panels, and scaled-down 3D quality on smaller screens
-- **Clean Architecture** — Separated routes, models, services, and frontend modules
+Project descriptions, highlights, technology stacks, and repository links are grounded in the implementation, schemas, tests, package manifests, and Git remotes of the source repositories.
 
-## Tech Stack
+Personal identity and contact information are not inferred from code:
 
-| Layer    | Technology                          |
-|----------|-------------------------------------|
-| Backend  | Python 3.11+, FastAPI, Pydantic     |
-| Frontend | HTML5, CSS3, JavaScript (ES Modules)|
-| 3D       | Three.js r170 (via CDN import map)  |
-| Server   | Uvicorn (ASGI)                      |
-| Tests    | Pytest + FastAPI TestClient         |
+- The profile name is `Your Name — Review Required`.
+- Email, phone, location, LinkedIn, and website are unset.
+- The GitHub profile is inferred from all three repository remotes and is still marked for review.
+- Employment and education arrays remain empty until verified details are supplied.
+- Skill percentages were removed; every listed capability now includes repository evidence.
 
-## Project Structure
+Review these fields before publishing.
 
-```
+## Portfolio projects
+
+### Konstruk AI
+
+A Next.js and Supabase construction operations product. It sends field photos through structured Gemini analysis, places results into a supervisor review flow, tracks planned versus actual progress, and generates PDF reports and role-gated milestone invoices.
+
+Implementation evidence includes Gemini model discovery and fallback, Zod response validation, Supabase Auth/Postgres/Storage, RLS policies, progress entries, approval and audit records, Recharts S-curves, and React PDF documents.
+
+### TalentFlow
+
+A multi-tenant freelancer and contractor operations platform spanning projects, contracts, timesheets, invoices, payments, compliance, and company membership roles.
+
+Its agent package adds billing and compliance workflows, provider routing across Gemini/Ollama/mock implementations, approval queues, audit trails, idempotent tool actions, token budgets, and pgvector-backed company-context retrieval.
+
+### Alpha LP Dashboard
+
+An async Python pipeline for DeFi liquidity-pool research. It ingests pool and incentive data, enriches token security, calculates real-yield components, ranks opportunities, persists results, and exposes outputs through FastAPI, scheduled digests, and Telegram.
+
+The repository also implements wallet scanning and clustering, alert and risk modules, impermanent-loss strategies, and LP simulations with fee, gas, IL, Sharpe, and drawdown outputs.
+
+## Portfolio app stack
+
+- Backend: Python 3.11+, FastAPI, Pydantic, Uvicorn
+- Frontend: HTML5, CSS3, JavaScript ES modules
+- 3D: Three.js r170
+- Tests: Pytest and FastAPI TestClient
+- Packaging: Docker
+
+## Project structure
+
+```text
 3d-glass-cv/
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── routes/
-│   │   │       └── cv_routes.py      # REST endpoints
-│   │   ├── models/
-│   │   │   └── cv_models.py          # Pydantic schemas (validated)
-│   │   ├── services/
-│   │   │   └── cv_service.py         # CV data (cached, read-only)
-│   │   ├── config.py                 # App configuration (env-aware)
-│   │   └── main.py                   # FastAPI app + static serving
-│   ├── tests/
-│   │   └── test_cv_api.py            # API tests
-│   └── run.py                        # Server entry point
+│   │   ├── api/routes/cv_routes.py
+│   │   ├── models/cv_models.py
+│   │   ├── services/cv_service.py
+│   │   ├── config.py
+│   │   └── main.py
+│   ├── tests/test_cv_api.py
+│   └── run.py
 ├── frontend/
-│   ├── css/
-│   │   └── styles.css                # Dark theme styles
-│   ├── js/
-│   │   ├── api.js                    # API client (timeout + abort)
-│   │   ├── app.js                    # Main app logic
-│   │   ├── panels.js                 # Section renderers
-│   │   └── scene3d.js                # Three.js 3D scene
-│   └── index.html                    # Main page
-├── requirements.txt                  # Runtime dependencies
-├── requirements-dev.txt              # Test dependencies
-├── Dockerfile
-└── README.md
+│   ├── css/styles.css
+│   ├── js/api.js
+│   ├── js/app.js
+│   ├── js/panels.js
+│   ├── js/scene3d.js
+│   └── index.html
+├── requirements.txt
+├── requirements-dev.txt
+└── Dockerfile
 ```
 
-## Installation
+## Run locally
 
-### Prerequisites
+Prerequisites: Python 3.11 or newer.
 
-- Python 3.11 or higher
-- pip
-
-### Setup
-
-```bash
-# Navigate to project directory
+```powershell
 cd D:\Projects\3d-glass-cv
-
-# Create virtual environment (recommended)
 python -m venv venv
-
-# Activate virtual environment
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-
-# Install dependencies
+venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-```
-
-## Running the Application
-
-The backend serves both the API and the frontend static files on a single port.
-
-```bash
-# From the backend directory
 cd backend
 python run.py
 ```
 
-Or using uvicorn directly:
+Open `http://localhost:8000`.
 
-```bash
-cd backend
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+The backend serves the API and static frontend from the same origin. Optional environment variables are `ENV`, `HOST`, `PORT`, and `ALLOWED_ORIGINS`.
 
-Open your browser to **http://localhost:8000**
+## API
 
-### Environment Variables
+- `GET /api/cv` — aggregate portfolio payload
+- `GET /api/profile` — profile plus review state
+- `GET /api/skills` — capabilities with evidence
+- `GET /api/projects` — the three source-backed project entries
+- `GET /api/contact` — incomplete fields marked for review
+- `GET /api/experience` — empty until verified
+- `GET /api/education` — empty until verified
+- `GET /health` — service health
+- `GET /docs` — generated OpenAPI interface
 
-| Variable         | Default       | Description                                            |
-|------------------|---------------|--------------------------------------------------------|
-| `ENV`            | `development` | `production` disables auto-reload                      |
-| `HOST`           | `0.0.0.0`     | Bind address                                           |
-| `PORT`           | `8000`        | Bind port                                              |
-| `ALLOWED_ORIGINS`| *(empty)*     | Comma-separated origins when frontend is hosted separately |
+## Tests
 
-CORS is disabled by default (frontend and API share one origin). Set `ALLOWED_ORIGINS` only if you serve the frontend from another origin.
-
-### API Endpoints
-
-| Method | Endpoint           | Description              |
-|--------|--------------------|--------------------------|
-| GET    | `/api/cv`          | Full CV in one request   |
-| GET    | `/api/profile`     | Profile & bio            |
-| GET    | `/api/skills`      | Skills by category       |
-| GET    | `/api/experience`  | Work experience          |
-| GET    | `/api/education`   | Education history        |
-| GET    | `/api/projects`    | Portfolio projects       |
-| GET    | `/api/contact`     | Contact information      |
-| GET    | `/health`          | Health check             |
-| GET    | `/docs`            | Swagger UI (auto-generated) |
-
-### Example Response
-
-```bash
-curl http://localhost:8000/api/cv
-```
-
-```json
-{
-  "profile": {
-    "name": "Spooky Onion",
-    "title": "Senior Full-Stack Developer & Creative Technologist",
-    "years_experience": 8,
-    "contact": { "email": "spooky.onion@darkweb.dev" }
-  },
-  "skills": [
-    { "category": "Languages", "skills": [{ "name": "Python", "level": 95 }] }
-  ],
-  "experience": [
-    { "id": "exp-1", "title": "Lead Creative Developer", "company": "Phantom Labs" }
-  ],
-  "education": [],
-  "projects": [],
-  "contact": { "email": "spooky.onion@darkweb.dev" }
-}
-```
-
-## Usage
-
-1. **Explore the 3D scene** — Drag to rotate, scroll to zoom
-2. **Click a floating card** — Opens the corresponding CV section in the side panel
-3. **Use the navigation bar** — Jump directly to any section
-4. **Press Escape** — Close the content panel and return focus to where you were
-
-## Testing
-
-```bash
+```powershell
 pip install -r requirements-dev.txt
 pytest backend/tests
 ```
 
 ## Docker
 
-```bash
-docker build -t 3d-glass-cv .
-docker run -p 8000:8000 3d-glass-cv
+```powershell
+docker build -t evidence-backed-portfolio .
+docker run -p 8000:8000 evidence-backed-portfolio
 ```
-
-## Development
-
-- API docs available at http://localhost:8000/docs (Swagger UI)
-- Alternative docs at http://localhost:8000/redoc
-- Backend auto-reloads on file changes when `ENV=development` (default)
-
-## License
-
-MIT — Feel free to peel the layers and make it your own.

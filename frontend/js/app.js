@@ -106,7 +106,7 @@ class App {
         this.panelBody.innerHTML = renderPanel(sectionId, this.data);
         this.panel.classList.add('open');
         this.panel.setAttribute('aria-hidden', 'false');
-        document.title = `Spooky Onion — ${SECTION_LABELS[sectionId] || sectionId}`;
+        document.title = `Project Portfolio — ${SECTION_LABELS[sectionId] || sectionId}`;
 
         this.navLinks.forEach(link => {
             link.classList.toggle('active', link.dataset.section === sectionId);
@@ -129,7 +129,7 @@ class App {
         this.panel.setAttribute('aria-hidden', 'true');
         this.navLinks.forEach(link => link.classList.remove('active'));
         this.currentSection = null;
-        document.title = 'Spooky Onion — 3D Portfolio';
+        document.title = 'Evidence-Backed Project Portfolio';
         if (this.lastFocused && typeof this.lastFocused.focus === 'function') {
             this.lastFocused.focus();
         }

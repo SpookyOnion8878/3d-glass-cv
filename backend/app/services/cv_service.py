@@ -1,7 +1,7 @@
-﻿"""CV data service — single source of truth for Spooky Onion's portfolio.
+"""Evidence-backed CV data assembled from the local portfolio repositories.
 
-Data is immutable and read-only, so getters are cached with ``lru_cache``
-to avoid rebuilding the whole tree on every request.
+The repository implementations are the source of truth for project claims. Personal,
+work-history, and education data are intentionally left for the owner to review.
 """
 
 from functools import lru_cache
@@ -25,27 +25,21 @@ class CVService:
     @lru_cache(maxsize=1)
     def get_profile() -> Profile:
         return Profile(
-            name="Spooky Onion",
-            title="Senior Full-Stack Developer & Creative Technologist",
-            tagline="Layering code like an onion — every peel reveals something deeper.",
+            name="Your Name — Review Required",
+            title="Full-Stack & AI Product Engineer",
+            tagline="Building applied AI, operations software, and data products end to end.",
             bio=(
-                "Spooky Onion is a full-stack developer with a passion for immersive web "
-                "experiences, atmospheric design, and clean architecture. With over 8 years "
-                "building everything from haunted e-commerce platforms to real-time 3D "
-                "visualizations, they specialize in turning complex ideas into elegant, "
-                "performant applications. When not coding, you'll find them experimenting "
-                "with WebGL shaders, brewing artisan coffee, or exploring abandoned "
-                "server farms at midnight."
+                "An evidence-backed project portfolio drawn from three working repositories: "
+                "Konstruk AI, TalentFlow, and Alpha LP Dashboard. The code spans AI-assisted "
+                "workflows, multi-tenant business operations, typed APIs, data pipelines, "
+                "analytics, and production-oriented web interfaces. Personal biography and "
+                "career-history claims are intentionally omitted until verified."
             ),
-            avatar_emoji="🧅",
-            years_experience=8,
+            avatar_emoji="◆",
+            review_required=True,
             contact=ContactInfo(
-                email="spooky.onion@darkweb.dev",
-                phone="+1 (666) 013-3377",
-                location="Shadow District, Portland, OR",
-                github="https://github.com/spooky-onion",
-                linkedin="https://linkedin.com/in/spooky-onion",
-                website="https://spooky-onion.dev",
+                github="https://github.com/SpookyOnion8878",
+                review_required=True,
             ),
         )
 
@@ -54,39 +48,39 @@ class CVService:
     def get_skills() -> list[SkillCategory]:
         return [
             SkillCategory(
-                category="Languages",
+                category="Languages & Frameworks",
                 skills=[
-                    Skill(name="Python", level=95, icon="🐍"),
-                    Skill(name="TypeScript", level=90, icon="📘"),
-                    Skill(name="Rust", level=75, icon="🦀"),
-                    Skill(name="Go", level=70, icon="🔵"),
+                    Skill(name="TypeScript", icon="TS", evidence="Konstruk AI and TalentFlow application code"),
+                    Skill(name="Python", icon="PY", evidence="Alpha LP pipeline and FastAPI services"),
+                    Skill(name="Next.js", icon="NX", evidence="App Router products in Konstruk AI and TalentFlow"),
+                    Skill(name="FastAPI", icon="FA", evidence="Alpha LP REST API and this portfolio API"),
                 ],
             ),
             SkillCategory(
-                category="Frontend",
+                category="Data & Platform",
                 skills=[
-                    Skill(name="Three.js", level=92, icon="🎮"),
-                    Skill(name="React", level=88, icon="⚛️"),
-                    Skill(name="WebGL/GLSL", level=85, icon="✨"),
-                    Skill(name="CSS/SASS", level=90, icon="🎨"),
+                    Skill(name="PostgreSQL / Supabase", icon="DB", evidence="Multi-tenant schemas, RLS, storage, and persistence"),
+                    Skill(name="Prisma / SQLAlchemy", icon="OR", evidence="Typed data access and async persistence"),
+                    Skill(name="Zod / Pydantic", icon="✓", evidence="Boundary validation across TypeScript and Python"),
+                    Skill(name="Docker", icon="DK", evidence="Containerized Alpha LP and portfolio services"),
                 ],
             ),
             SkillCategory(
-                category="Backend",
+                category="Applied AI & Automation",
                 skills=[
-                    Skill(name="FastAPI", level=93, icon="⚡"),
-                    Skill(name="PostgreSQL", level=87, icon="🐘"),
-                    Skill(name="Redis", level=82, icon="🔴"),
-                    Skill(name="Docker", level=88, icon="🐳"),
+                    Skill(name="Gemini API", icon="AI", evidence="Photo analysis and TalentFlow copilot providers"),
+                    Skill(name="Agent Orchestration", icon="AG", evidence="Guarded billing, compliance, and copilot runs"),
+                    Skill(name="RAG / pgvector", icon="RG", evidence="Company-context retrieval in TalentFlow"),
+                    Skill(name="Async Pipelines", icon="↻", evidence="Multi-source ingestion, scheduling, and digests in Alpha LP"),
                 ],
             ),
             SkillCategory(
-                category="Creative Tech",
+                category="Product Interface",
                 skills=[
-                    Skill(name="Blender", level=78, icon="🎬"),
-                    Skill(name="Shader Programming", level=80, icon="🌈"),
-                    Skill(name="Procedural Generation", level=85, icon="🌀"),
-                    Skill(name="Audio DSP", level=65, icon="🎵"),
+                    Skill(name="React", icon="RE", evidence="Operational dashboards and workflow interfaces"),
+                    Skill(name="Tailwind CSS", icon="TW", evidence="Konstruk AI and TalentFlow design systems"),
+                    Skill(name="Recharts", icon="CH", evidence="Planned-versus-actual construction S-curves"),
+                    Skill(name="React PDF", icon="PD", evidence="Generated construction reports and invoices"),
                 ],
             ),
         ]
@@ -94,149 +88,104 @@ class CVService:
     @staticmethod
     @lru_cache(maxsize=1)
     def get_experience() -> list[Experience]:
-        return [
-            Experience(
-                id="exp-1",
-                title="Lead Creative Developer",
-                company="Phantom Labs",
-                location="Remote",
-                start_date="2022-03",
-                end_date=None,
-                description=(
-                    "Leading a team of 6 developers building immersive web experiences "
-                    "for Fortune 500 clients in entertainment and gaming."
-                ),
-                highlights=[
-                    "Architected a real-time 3D product configurator serving 2M+ monthly users",
-                    "Reduced WebGL bundle size by 40% through custom shader optimization",
-                    "Mentored junior developers on Three.js best practices and performance",
-                ],
-            ),
-            Experience(
-                id="exp-2",
-                title="Senior Full-Stack Engineer",
-                company="Midnight Stack Inc.",
-                location="Portland, OR",
-                start_date="2019-06",
-                end_date="2022-02",
-                description=(
-                    "Built and maintained microservices architecture for a SaaS analytics "
-                    "platform with real-time data visualization."
-                ),
-                highlights=[
-                    "Designed event-driven pipeline processing 50K events/second",
-                    "Implemented custom D3.js + WebGL hybrid charts for live dashboards",
-                    "Led migration from monolith to FastAPI microservices",
-                ],
-            ),
-            Experience(
-                id="exp-3",
-                title="Frontend Developer",
-                company="Cryptic Creations",
-                location="Seattle, WA",
-                start_date="2017-01",
-                end_date="2019-05",
-                description=(
-                    "Developed interactive marketing sites and WebGL experiences for "
-                    "indie game studios and creative agencies."
-                ),
-                highlights=[
-                    "Created award-winning WebGL landing page for 'Eclipse Protocol' game",
-                    "Built reusable React component library used across 12 client projects",
-                    "Pioneered CSS-only dark mode theming system before it was mainstream",
-                ],
-            ),
-        ]
+        # Employment history cannot be inferred defensibly from source repositories.
+        return []
 
     @staticmethod
     @lru_cache(maxsize=1)
     def get_education() -> list[Education]:
-        return [
-            Education(
-                id="edu-1",
-                degree="M.S. Computer Science — Interactive Media",
-                institution="University of Oregon",
-                location="Eugene, OR",
-                start_date="2015",
-                end_date="2017",
-                description=(
-                    "Thesis: 'Procedural Atmosphere Generation for Real-Time Web Applications'. "
-                    "Focus on computer graphics, human-computer interaction, and creative coding."
-                ),
-            ),
-            Education(
-                id="edu-2",
-                degree="B.S. Computer Science",
-                institution="Oregon State University",
-                location="Corvallis, OR",
-                start_date="2011",
-                end_date="2015",
-                description=(
-                    "Minor in Digital Arts. Dean's List. President of the Game Development Club. "
-                    "Built the university's first WebGL campus tour as senior project."
-                ),
-            ),
-        ]
+        # Education history cannot be inferred defensibly from source repositories.
+        return []
 
     @staticmethod
     @lru_cache(maxsize=1)
     def get_projects() -> list[Project]:
         return [
             Project(
-                id="proj-1",
-                name="Haunted Mesh",
+                id="proj-konstruk",
+                name="Konstruk AI",
                 description=(
-                    "Open-source Three.js library for creating atmospheric fog, particle "
-                    "systems, and ghostly post-processing effects in web applications."
+                    "Construction progress operations platform that analyzes field photos with "
+                    "Gemini, routes estimates through supervisor review, compares planned and "
+                    "actual progress, and generates progress reports and milestone invoices."
                 ),
-                technologies=["Three.js", "GLSL", "TypeScript", "WebGL"],
-                github="https://github.com/spooky-onion/haunted-mesh",
+                technologies=[
+                    "Next.js 16",
+                    "React 19",
+                    "TypeScript",
+                    "Supabase",
+                    "PostgreSQL",
+                    "Gemini API",
+                    "Zod",
+                    "Recharts",
+                    "React PDF",
+                ],
+                highlights=[
+                    "Validates structured Gemini photo analyses and supports model discovery and fallback.",
+                    "Tracks photo review, supervisor approval or rejection, corrected progress, and audit records.",
+                    "Builds planned-versus-actual S-curves plus PDF progress reports and role-gated invoices.",
+                ],
+                source_repository="konstruk-ai",
+                github="https://github.com/SpookyOnion8878/konstruk-ai",
                 featured=True,
             ),
             Project(
-                id="proj-2",
-                name="OnionLayer CMS",
+                id="proj-talentflow",
+                name="TalentFlow",
                 description=(
-                    "Headless CMS with nested content architecture — peel back layers to "
-                    "reveal deeper content structures. Built with FastAPI and React."
+                    "Multi-tenant freelancer and contractor operations platform covering projects, "
+                    "contracts, timesheets, invoices, payments, compliance, and auditable AI-assisted "
+                    "billing and compliance workflows."
                 ),
-                technologies=["FastAPI", "React", "PostgreSQL", "Redis"],
-                url="https://onionlayer.dev",
-                github="https://github.com/spooky-onion/onionlayer-cms",
+                technologies=[
+                    "Next.js 16",
+                    "React 19",
+                    "TypeScript",
+                    "tRPC",
+                    "Prisma",
+                    "PostgreSQL",
+                    "NextAuth",
+                    "Zod",
+                    "Gemini / Ollama",
+                    "pgvector",
+                ],
+                highlights=[
+                    "Models company-scoped workforce operations with memberships and role-based access.",
+                    "Orchestrates guarded agent runs with approval queues, audit logs, and idempotent tool actions.",
+                    "Adds company-context RAG, provider routing, token budgets, and billing and compliance agents.",
+                ],
+                source_repository="talentflow",
+                github="https://github.com/SpookyOnion8878/talentflow",
                 featured=True,
             ),
             Project(
-                id="proj-3",
-                name="Spectral Analytics",
+                id="proj-alpha",
+                name="Alpha LP Dashboard",
                 description=(
-                    "Real-time analytics dashboard with WebGL-powered data visualization "
-                    "and anomaly detection for IoT sensor networks."
+                    "Async multi-chain DeFi research pipeline that aggregates pool, incentive, and "
+                    "token-security data; estimates real yield; ranks LP opportunities; persists "
+                    "results; and exposes them through APIs, scheduled digests, and Telegram."
                 ),
-                technologies=["Python", "D3.js", "WebSockets", "InfluxDB"],
-                url="https://spectral-analytics.io",
+                technologies=[
+                    "Python 3.11+",
+                    "FastAPI",
+                    "Pydantic v2",
+                    "HTTPX",
+                    "SQLAlchemy",
+                    "PostgreSQL",
+                    "pandas / NumPy",
+                    "APScheduler",
+                    "Telegram Bot API",
+                    "Docker",
+                ],
+                highlights=[
+                    "Orchestrates ingestion, enrichment, incentives, token checks, real-yield calculation, and scoring.",
+                    "Includes wallet intelligence, clustering, alerts, risk sizing, and impermanent-loss strategy modules.",
+                    "Provides LP simulations with rebalance rules and Sharpe, drawdown, fee, gas, and IL outputs.",
+                ],
+                source_repository="alpha-lp-dashboard",
+                github="https://github.com/SpookyOnion8878/alpha-lp-dashboard",
                 featured=True,
-            ),
-            Project(
-                id="proj-4",
-                name="Midnight Synth",
-                description=(
-                    "Browser-based synthesizer with procedural ambient soundscapes. "
-                    "Uses Web Audio API and custom DSP algorithms."
-                ),
-                technologies=["Web Audio API", "JavaScript", "Canvas"],
-                github="https://github.com/spooky-onion/midnight-synth",
-                featured=False,
-            ),
-            Project(
-                id="proj-5",
-                name="Crypt Keeper API",
-                description=(
-                    "Secure secrets management API with time-based access tokens "
-                    "and audit logging. Designed for creative studios."
-                ),
-                technologies=["FastAPI", "Vault", "PostgreSQL", "Docker"],
-                github="https://github.com/spooky-onion/crypt-keeper",
-                featured=False,
             ),
         ]
 

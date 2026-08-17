@@ -6,18 +6,21 @@ MONTH_PATTERN = r"^\d{4}(?:-\d{2})?$"
 
 
 class ContactInfo(BaseModel):
-    email: EmailStr
-    phone: str = Field(pattern=r"^\+?[\d\s\-().]+$")
-    location: str
-    github: HttpUrl
-    linkedin: HttpUrl
+    """Personal details that must be confirmed before the portfolio is published."""
+
+    email: EmailStr | None = None
+    phone: str | None = Field(default=None, pattern=r"^\+?[\d\s\-().]+$")
+    location: str | None = None
+    github: HttpUrl | None = None
+    linkedin: HttpUrl | None = None
     website: HttpUrl | None = None
+    review_required: bool = True
 
 
 class Skill(BaseModel):
     name: str
-    level: int = Field(ge=1, le=100)
     icon: str
+    evidence: str
 
 
 class SkillCategory(BaseModel):
@@ -51,6 +54,8 @@ class Project(BaseModel):
     name: str
     description: str
     technologies: list[str]
+    highlights: list[str]
+    source_repository: str
     url: HttpUrl | None = None
     github: HttpUrl | None = None
     featured: bool = False
@@ -63,7 +68,7 @@ class Profile(BaseModel):
     bio: str
     avatar_emoji: str
     contact: ContactInfo
-    years_experience: int
+    review_required: bool = True
 
 
 class CVData(BaseModel):

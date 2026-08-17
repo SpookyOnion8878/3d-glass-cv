@@ -1,4 +1,4 @@
-"""Entry point for running the Spooky Onion CV server.
+"""Entry point for running the portfolio server.
 
 Configuration via environment variables:
     ENV   — "development" (default) or "production"
