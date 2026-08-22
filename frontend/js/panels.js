@@ -1,8 +1,8 @@
-/** Content panel renderers for each CV section */
+/** Content panel renderers for the evidence-backed portfolio. */
 
 function escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;
+    div.textContent = text ?? '';
     return div.innerHTML;
 }
 
@@ -15,63 +15,71 @@ function safeUrl(url) {
             return parsed.toString();
         }
     } catch {
-        // invalid URL — ignore
+        // Invalid URL — ignore it.
     }
     return null;
 }
 
 function displayUrl(url) {
     const safe = safeUrl(url);
-    return safe ? safe.replace(/^https?:\/\//, '') : '';
+    return safe ? safe.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
+}
+
+function renderReviewNotice(message) {
+    return `
+        <div class="review-notice" role="note">
+            <span class="review-notice-icon">!</span>
+            <div>
+                <strong>Review before publishing</strong>
+                <p>${escapeHtml(message)}</p>
+            </div>
+        </div>`;
 }
 
 function renderAbout(profile, projects, skills) {
-    const skillCount = skills.reduce((sum, cat) => sum + cat.skills.length, 0);
-    const featuredProjects = projects.filter(p => p.featured).length;
+    const skillCount = skills.reduce((sum, category) => sum + category.skills.length, 0);
 
     return `
+        ${profile.review_required ? renderReviewNotice('Replace the name and confirm the professional title and summary. No employment or education claims were inferred from repository code.') : ''}
         <div class="about-hero">
             <div class="about-avatar">${escapeHtml(profile.avatar_emoji)}</div>
             <h2 class="about-name">${escapeHtml(profile.name)}</h2>
             <p class="about-title">${escapeHtml(profile.title)}</p>
-            <p class="about-tagline">"${escapeHtml(profile.tagline)}"</p>
+            <p class="about-tagline">“${escapeHtml(profile.tagline)}”</p>
         </div>
         <p class="about-bio">${escapeHtml(profile.bio)}</p>
         <div class="about-stats">
             <div class="stat-card">
-                <div class="stat-value">${profile.years_experience}+</div>
-                <div class="stat-label">Years Experience</div>
+                <div class="stat-value">${projects.length}</div>
+                <div class="stat-label">Source Repositories</div>
             </div>
             <div class="stat-card">
                 <div class="stat-value">${skillCount}</div>
-                <div class="stat-label">Skills</div>
+                <div class="stat-label">Code-Evidenced Skills</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value">${featuredProjects}</div>
-                <div class="stat-label">Featured Projects</div>
+                <div class="stat-value">AI</div>
+                <div class="stat-label">Applied Workflows</div>
             </div>
             <div class="stat-card">
-                <div class="stat-value">${escapeHtml(profile.contact.location.split(',')[0])}</div>
-                <div class="stat-label">Based In</div>
+                <div class="stat-value">E2E</div>
+                <div class="stat-label">Product Delivery</div>
             </div>
         </div>
     `;
 }
 
 function renderSkills(skills) {
-    const categories = skills.map(cat => `
+    const categories = skills.map(category => `
         <div class="skill-category">
-            <h3>${escapeHtml(cat.category)}</h3>
-            ${cat.skills.map(skill => `
+            <h3>${escapeHtml(category.category)}</h3>
+            ${category.skills.map(skill => `
                 <div class="skill-item">
-                    <span class="skill-icon">${escapeHtml(skill.icon)}</span>
+                    <span class="skill-mark">${escapeHtml(skill.icon)}</span>
                     <div class="skill-info">
                         <div class="skill-name">${escapeHtml(skill.name)}</div>
-                        <div class="skill-bar">
-                            <div class="skill-fill" style="width: ${skill.level}%"></div>
-                        </div>
+                        <div class="skill-evidence">${escapeHtml(skill.evidence)}</div>
                     </div>
-                    <span class="skill-level">${skill.level}%</span>
                 </div>
             `).join('')}
         </div>
@@ -79,140 +87,93 @@ function renderSkills(skills) {
 
     return `
         <div class="section-header">
-            <h2>Skills</h2>
-            <p>Technologies and tools in the spooky toolkit.</p>
+            <h2>Capabilities</h2>
+            <p>Technologies are listed only where the local repositories provide implementation evidence.</p>
         </div>
         ${categories}
     `;
 }
 
-function renderExperience(experience) {
-    const items = experience.map(exp => `
-        <div class="timeline-item">
-            <h3>${escapeHtml(exp.title)}</h3>
-            <div class="company">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</div>
-            <div class="dates">${escapeHtml(exp.start_date)} — ${exp.end_date ? escapeHtml(exp.end_date) : 'Present'}</div>
-            <p class="description">${escapeHtml(exp.description)}</p>
-            <ul>${exp.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
-        </div>
-    `).join('');
+function renderProject(projects, projectId) {
+    const project = projects.find(item => item.id === projectId);
+    if (!project) return '<p>Project not found.</p>';
+
+    const repositoryUrl = safeUrl(project.github);
+    const liveUrl = safeUrl(project.url);
 
     return `
         <div class="section-header">
-            <h2>Experience</h2>
-            <p>A journey through the shadows of software development.</p>
+            <p class="section-kicker">${escapeHtml(project.source_repository)}</p>
+            <h2>${escapeHtml(project.name)}</h2>
+            <p>${escapeHtml(project.description)}</p>
         </div>
-        ${items}
-    `;
-}
-
-function renderEducation(education) {
-    const items = education.map(edu => `
-        <div class="timeline-item">
-            <h3>${escapeHtml(edu.degree)}</h3>
-            <div class="company">${escapeHtml(edu.institution)} · ${escapeHtml(edu.location)}</div>
-            <div class="dates">${escapeHtml(edu.start_date)} — ${escapeHtml(edu.end_date)}</div>
-            <p class="description">${escapeHtml(edu.description)}</p>
-        </div>
-    `).join('');
-
-    return `
-        <div class="section-header">
-            <h2>Education</h2>
-            <p>Academic roots in computer science and creative media.</p>
-        </div>
-        ${items}
-    `;
-}
-
-function renderProjects(projects) {
-    const cards = projects.map(proj => `
-        <div class="project-card ${proj.featured ? 'featured' : ''}">
-            <h3>
-                ${escapeHtml(proj.name)}
-                ${proj.featured ? '<span class="featured-badge">Featured</span>' : ''}
-            </h3>
-            <p>${escapeHtml(proj.description)}</p>
+        <div class="project-card featured project-detail">
+            <div class="project-meta">
+                <span class="featured-badge">Repository verified</span>
+                <span class="source-note">Claims derived from local source and tests</span>
+            </div>
+            <h3>Implemented scope</h3>
+            <ul class="project-highlights">
+                ${project.highlights.map(highlight => `<li>${escapeHtml(highlight)}</li>`).join('')}
+            </ul>
+            <h3 class="stack-heading">Technology stack</h3>
             <div class="project-tech">
-                ${proj.technologies.map(t => `<span class="tech-tag">${escapeHtml(t)}</span>`).join('')}
+                ${project.technologies.map(technology => `<span class="tech-tag">${escapeHtml(technology)}</span>`).join('')}
             </div>
             <div class="project-links">
-                ${safeUrl(proj.url) ? `<a href="${escapeHtml(safeUrl(proj.url))}" target="_blank" rel="noopener">Live Demo →</a>` : ''}
-                ${safeUrl(proj.github) ? `<a href="${escapeHtml(safeUrl(proj.github))}" target="_blank" rel="noopener">GitHub →</a>` : ''}
+                ${repositoryUrl ? `<a href="${escapeHtml(repositoryUrl)}" target="_blank" rel="noopener">View repository →</a>` : ''}
+                ${liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener">Live product →</a>` : ''}
             </div>
         </div>
-    `).join('');
+    `;
+}
+
+function renderContactItem(icon, label, value, href = null) {
+    const safeHref = href ? (href.startsWith('mailto:') ? href : safeUrl(href)) : null;
+    const hasValue = Boolean(value);
+    const displayedValue = hasValue ? value : 'Add and verify before publishing';
 
     return `
-        <div class="section-header">
-            <h2>Projects</h2>
-            <p>Selected works from the dark laboratory.</p>
-        </div>
-        ${cards}
-    `;
+        <div class="contact-item needs-review">
+            <span class="contact-icon">${escapeHtml(icon)}</span>
+            <div class="contact-content">
+                <div class="contact-label">${escapeHtml(label)} <span class="review-badge">Review</span></div>
+                <div class="contact-value">
+                    ${safeHref && hasValue
+                        ? `<a href="${escapeHtml(safeHref)}" ${safeHref.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${escapeHtml(displayedValue)}</a>`
+                        : escapeHtml(displayedValue)}
+                </div>
+            </div>
+        </div>`;
 }
 
 function renderContact(contact) {
+    const github = safeUrl(contact.github);
+
     return `
         <div class="section-header">
             <h2>Contact</h2>
-            <p>Reach out through the fog — let's build something spooky together.</p>
+            <p>Personal fields are deliberately incomplete so placeholder data cannot be mistaken for verified contact information.</p>
         </div>
+        ${renderReviewNotice('Confirm the GitHub account inferred from the three repository remotes, then add your preferred public email, phone, location, LinkedIn, and website.')}
         <div class="contact-grid">
-            <div class="contact-item">
-                <span class="contact-icon">📧</span>
-                <div>
-                    <div class="contact-label">Email</div>
-                    <div class="contact-value"><a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a></div>
-                </div>
-            </div>
-            <div class="contact-item">
-                <span class="contact-icon">📱</span>
-                <div>
-                    <div class="contact-label">Phone</div>
-                    <div class="contact-value">${escapeHtml(contact.phone)}</div>
-                </div>
-            </div>
-            <div class="contact-item">
-                <span class="contact-icon">📍</span>
-                <div>
-                    <div class="contact-label">Location</div>
-                    <div class="contact-value">${escapeHtml(contact.location)}</div>
-                </div>
-            </div>
-            <div class="contact-item">
-                <span class="contact-icon">🐙</span>
-                <div>
-                    <div class="contact-label">GitHub</div>
-                    <div class="contact-value"><a href="${escapeHtml(safeUrl(contact.github))}" target="_blank" rel="noopener">${escapeHtml(displayUrl(contact.github))}</a></div>
-                </div>
-            </div>
-            <div class="contact-item">
-                <span class="contact-icon">💼</span>
-                <div>
-                    <div class="contact-label">LinkedIn</div>
-                    <div class="contact-value"><a href="${escapeHtml(safeUrl(contact.linkedin))}" target="_blank" rel="noopener">${escapeHtml(displayUrl(contact.linkedin))}</a></div>
-                </div>
-            </div>
-            ${safeUrl(contact.website) ? `
-            <div class="contact-item">
-                <span class="contact-icon">🌐</span>
-                <div>
-                    <div class="contact-label">Website</div>
-                    <div class="contact-value"><a href="${escapeHtml(safeUrl(contact.website))}" target="_blank" rel="noopener">${escapeHtml(displayUrl(contact.website))}</a></div>
-                </div>
-            </div>` : ''}
+            ${renderContactItem('✉', 'Email', contact.email, contact.email ? `mailto:${contact.email}` : null)}
+            ${renderContactItem('☎', 'Phone', contact.phone)}
+            ${renderContactItem('⌖', 'Location', contact.location)}
+            ${renderContactItem('GH', 'GitHub', github ? displayUrl(github) : null, github)}
+            ${renderContactItem('IN', 'LinkedIn', contact.linkedin ? displayUrl(contact.linkedin) : null, contact.linkedin)}
+            ${renderContactItem('↗', 'Website', contact.website ? displayUrl(contact.website) : null, contact.website)}
         </div>
     `;
 }
 
 const RENDERERS = {
-    about: (data) => renderAbout(data.profile, data.projects, data.skills),
-    skills: (data) => renderSkills(data.skills),
-    experience: (data) => renderExperience(data.experience),
-    education: (data) => renderEducation(data.education),
-    projects: (data) => renderProjects(data.projects),
-    contact: (data) => renderContact(data.contact),
+    about: data => renderAbout(data.profile, data.projects, data.skills),
+    skills: data => renderSkills(data.skills),
+    konstruk: data => renderProject(data.projects, 'proj-konstruk'),
+    talentflow: data => renderProject(data.projects, 'proj-talentflow'),
+    alpha: data => renderProject(data.projects, 'proj-alpha'),
+    contact: data => renderContact(data.contact),
 };
 
 export function renderPanel(section, data) {
@@ -223,9 +184,9 @@ export function renderPanel(section, data) {
 
 export const SECTION_LABELS = {
     about: 'About',
-    skills: 'Skills',
-    experience: 'Experience',
-    education: 'Education',
-    projects: 'Projects',
+    skills: 'Capabilities',
+    konstruk: 'Konstruk AI',
+    talentflow: 'TalentFlow',
+    alpha: 'Alpha LP',
     contact: 'Contact',
 };

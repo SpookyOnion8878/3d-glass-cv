@@ -1,4 +1,4 @@
-"""Spooky Onion CV — FastAPI application entry point."""
+"""Evidence-backed portfolio — FastAPI application entry point."""
 
 from pathlib import Path
 
@@ -72,4 +72,4 @@ async def serve_index():
 
 @app.get("/health")
 async def health_check() -> dict[str, str]:
-    return {"status": "healthy", "persona": "Spooky Onion"}
+    return {"status": "healthy", "portfolio": "evidence-backed"}

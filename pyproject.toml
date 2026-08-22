@@ -1,0 +1,12 @@
+[project]
+name = "3d-glass-cv"
+version = "1.0.1"
+description = "Evidence-backed portfolio FastAPI backend"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic[email]>=2.9.0",
+]
+
+[tool.vercel]
+entrypoint = "main:app"

@@ -1,4 +1,4 @@
-/** API client for Spooky Onion CV backend */
+/** API client for the evidence-backed portfolio backend. */
 
 const API_BASE = '/api';
 const FETCH_TIMEOUT = 10000;

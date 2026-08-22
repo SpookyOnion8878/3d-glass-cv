@@ -1,4 +1,4 @@
-/* Spooky Onion CV — Dark Atmospheric Theme */
+/* Evidence-backed project portfolio — dark glass theme */
 
 :root {
     --bg-deep: #0a0a0f;
@@ -184,7 +184,7 @@ html, body {
     text-align: center;
 }
 
-.onion-loader {
+.portfolio-loader {
     font-size: 4rem;
     animation: float 2s ease-in-out infinite, spin 4s linear infinite;
     filter: drop-shadow(0 0 20px var(--accent-glow));
@@ -829,4 +829,139 @@ html, body {
     #loading-screen {
         transition: opacity 0.15s ease, visibility 0.15s ease;
     }
+}
+
+/* Evidence and review states */
+.review-notice {
+    display: flex;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: rgba(243, 156, 18, 0.08);
+    border: 1px solid rgba(243, 156, 18, 0.35);
+    border-radius: 10px;
+    color: var(--text-secondary);
+}
+
+.review-notice-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(243, 156, 18, 0.2);
+    color: #f5b041;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.review-notice strong {
+    color: #f5b041;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+}
+
+.review-notice p {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.skill-item {
+    align-items: flex-start;
+    padding: 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+}
+
+.skill-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background: rgba(155, 89, 182, 0.14);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.skill-evidence {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+.section-kicker {
+    margin-bottom: 0.35rem;
+    color: var(--accent-primary) !important;
+    font-family: var(--font-mono);
+    font-size: 0.68rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.project-detail {
+    padding: 1.4rem;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+}
+
+.source-note {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+}
+
+.project-detail h3 {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+}
+
+.stack-heading {
+    margin-top: 1.15rem;
+}
+
+.project-highlights {
+    margin: 0.7rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.project-highlights li {
+    margin-bottom: 0.55rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.contact-content {
+    min-width: 0;
+}
+
+.contact-item.needs-review {
+    border-color: rgba(243, 156, 18, 0.22);
+}
+
+.review-badge {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(243, 156, 18, 0.14);
+    color: #f5b041;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    vertical-align: middle;
 }

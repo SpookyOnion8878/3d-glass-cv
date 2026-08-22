@@ -6,12 +6,12 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const SECTION_CONFIG = [
-    { id: 'about', label: 'About', color: 0x9b59b6, emoji: '🧅', angle: 0 },
-    { id: 'skills', label: 'Skills', color: 0x8e44ad, emoji: '⚡', angle: Math.PI / 3 },
-    { id: 'experience', label: 'Experience', color: 0xe74c3c, emoji: '💼', angle: (2 * Math.PI) / 3 },
-    { id: 'education', label: 'Education', color: 0x3498db, emoji: '🎓', angle: Math.PI },
-    { id: 'projects', label: 'Projects', color: 0x2ecc71, emoji: '🚀', angle: (4 * Math.PI) / 3 },
-    { id: 'contact', label: 'Contact', color: 0xf39c12, emoji: '📡', angle: (5 * Math.PI) / 3 },
+    { id: 'about', label: 'About', color: 0x9b59b6, emoji: '◆', angle: 0 },
+    { id: 'skills', label: 'Capabilities', color: 0x8e44ad, emoji: '⚡', angle: Math.PI / 3 },
+    { id: 'konstruk', label: 'Konstruk AI', color: 0xe74c3c, emoji: '🏗', angle: (2 * Math.PI) / 3 },
+    { id: 'talentflow', label: 'TalentFlow', color: 0x3498db, emoji: '◎', angle: Math.PI },
+    { id: 'alpha', label: 'Alpha LP', color: 0x2ecc71, emoji: '↗', angle: (4 * Math.PI) / 3 },
+    { id: 'contact', label: 'Contact', color: 0xf39c12, emoji: '✉', angle: (5 * Math.PI) / 3 },
 ];
 
 const CARD_HOVER_EMISSIVE = 0.65;
@@ -25,9 +25,9 @@ const PLANE_H = 2.38;
 const EMBLEM_CONFIG = {
     about: { geo: () => new THREE.IcosahedronGeometry(0.17, 0), spin: [0.4, 0.6] },
     skills: { geo: () => new THREE.OctahedronGeometry(0.17), spin: [0.5, 0.7] },
-    experience: { geo: () => new THREE.BoxGeometry(0.2, 0.2, 0.2), spin: [0.4, 0.5] },
-    education: { geo: () => new THREE.TorusGeometry(0.13, 0.045, 12, 24), spin: [0.6, 0.3] },
-    projects: { geo: () => new THREE.TetrahedronGeometry(0.2), spin: [0.5, 0.6] },
+    konstruk: { geo: () => new THREE.BoxGeometry(0.2, 0.2, 0.2), spin: [0.4, 0.5] },
+    talentflow: { geo: () => new THREE.TorusGeometry(0.13, 0.045, 12, 24), spin: [0.6, 0.3] },
+    alpha: { geo: () => new THREE.TetrahedronGeometry(0.2), spin: [0.5, 0.6] },
     contact: { geo: () => new THREE.SphereGeometry(0.11, 16, 16), spin: [0.3, 0.4] },
 };
 
@@ -60,7 +60,7 @@ export class Scene3D {
         this._createScene();
         this._createParticles();
         this._createCards();
-        this._createCenterOnion();
+        this._createCenterMark();
         this._createLabelOverlay();
         this._addEventListeners();
         this._animate();
@@ -207,28 +207,10 @@ export class Scene3D {
                 }
                 break;
             }
-            case 'experience': {
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
-                ctx.lineWidth = 1;
-                for (let i = 1; i <= 3; i++) {
-                    const y = h * 0.5 + i * 0.12;
-                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-                }
-                break;
-            }
-            case 'education': {
-                ctx.strokeStyle = accent(0.1);
-                ctx.lineWidth = 2;
-                for (let i = 0; i < 12; i++) {
-                    const a = (i / 12) * Math.PI * 2;
-                    ctx.beginPath();
-                    ctx.moveTo(cx, cy);
-                    ctx.lineTo(cx + Math.cos(a) * w * 0.6, cy + Math.sin(a) * w * 0.6);
-                    ctx.stroke();
-                }
-                break;
-            }
-            case 'projects': {
+
+            case 'konstruk':
+            case 'talentflow':
+            case 'alpha': {
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
                 for (let i = 0; i < 20; i++) {
                     const x = ((i * 37) % 100) / 100 * w;
@@ -256,133 +238,57 @@ export class Scene3D {
 
         switch (type) {
             case 'skills': {
-                const rows = data.skills
-                    .flatMap((c) => c.skills)
-                    .sort((a, b) => b.level - a.level)
-                    .slice(0, 4);
+                const rows = data.skills.flatMap((category) => category.skills).slice(0, 4);
                 const x0 = w * 0.16;
                 const x1 = w * 0.86;
-                const y0 = h * 0.52;
-                const rowH = (h * 0.34 - (rows.length - 1) * h * 0.02) / rows.length;
+                const y0 = h * 0.54;
+                const rowH = h * 0.075;
 
-                rows.forEach((sk, i) => {
-                    const p = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.4 - i * 0.22) / 1.2)));
-                    const y = y0 + i * (rowH + h * 0.02);
+                rows.forEach((skill, i) => {
+                    const progress = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.4 - i * 0.22) / 1.2)));
+                    const y = y0 + i * rowH;
 
-                    ctx.fillStyle = 'rgba(240, 238, 250, 0.85)';
+                    ctx.fillStyle = hex;
+                    ctx.fillRect(x0, y - h * 0.009, w * 0.025 * progress, h * 0.018);
+                    ctx.fillStyle = `rgba(240, 238, 250, ${(0.9 * progress).toFixed(3)})`;
                     ctx.font = `600 ${h * 0.026}px "Space Grotesk", "Segoe UI", sans-serif`;
                     ctx.textAlign = 'left';
-                    ctx.fillText(sk.name, x0, y - rowH * 0.3);
-
+                    ctx.fillText(skill.name, x0 + w * 0.05, y);
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-                    ctx.fillRect(x0, y, x1 - x0, h * 0.018);
-
-                    const fillW = (x1 - x0) * (sk.level / 100) * p;
-                    if (fillW > 1) {
-                        const g = ctx.createLinearGradient(x0, 0, x1, 0);
-                        g.addColorStop(0, hex);
-                        g.addColorStop(1, '#ffffff');
-                        ctx.fillStyle = g;
-                        ctx.fillRect(x0, y, fillW, h * 0.018);
-                    }
-
-                    ctx.fillStyle = 'rgba(240, 238, 250, 0.75)';
-                    ctx.font = `500 ${h * 0.024}px "JetBrains Mono", "Consolas", monospace`;
-                    ctx.textAlign = 'right';
-                    ctx.fillText(`${Math.round(sk.level * p)}%`, x1, y);
+                    ctx.fillRect(x0, y + h * 0.026, x1 - x0, h * 0.005);
                 });
                 break;
             }
 
-            case 'experience': {
-                const rows = data.experience;
-                const cx = w * 0.5;
-                const cy0 = h * 0.56;
-                const cy1 = h * 0.8;
-                const n = Math.max(1, rows.length - 1);
 
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-                ctx.lineWidth = 1;
-                ctx.beginPath(); ctx.moveTo(cx, cy0); ctx.lineTo(cx, cy1); ctx.stroke();
+            case 'konstruk':
+            case 'talentflow':
+            case 'alpha': {
+                const projectIds = {
+                    konstruk: 'proj-konstruk',
+                    talentflow: 'proj-talentflow',
+                    alpha: 'proj-alpha',
+                };
+                const project = data.projects.find((item) => item.id === projectIds[type]);
+                const rows = project ? project.technologies.slice(0, 4) : [];
+                const x0 = w * 0.18;
+                const y0 = h * 0.57;
 
-                rows.forEach((exp, i) => {
-                    const p = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.4 - i * 0.3) / 0.9)));
-                    const y = cy0 + (cy1 - cy0) * (i / n);
-                    const yr = String(exp.start_date).slice(0, 4);
-
+                rows.forEach((technology, i) => {
+                    const progress = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.45 - i * 0.2) / 1.1)));
+                    const y = y0 + i * h * 0.065;
                     ctx.beginPath();
-                    ctx.arc(cx, y, 0.004 + 0.01 * p, 0, Math.PI * 2);
-                    ctx.fillStyle = p >= 1 ? '#ffffff' : hex;
+                    ctx.arc(x0, y, Math.min(w, h) * 0.008 * progress, 0, Math.PI * 2);
+                    ctx.fillStyle = hex;
                     ctx.fill();
-                    ctx.strokeStyle = hex;
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-
-                    ctx.fillStyle = `rgba(240, 238, 250, ${(0.9 * p).toFixed(3)})`;
-                    ctx.font = `600 ${h * 0.028}px "Space Grotesk", "Segoe UI", sans-serif`;
-                    ctx.textAlign = 'right';
-                    ctx.fillText(yr, cx - 0.12 * w, y);
+                    ctx.fillStyle = `rgba(240, 238, 250, ${(0.88 * progress).toFixed(3)})`;
+                    ctx.font = `600 ${h * 0.024}px "Space Grotesk", "Segoe UI", sans-serif`;
+                    ctx.textAlign = 'left';
+                    ctx.fillText(technology, x0 + w * 0.05, y);
                 });
                 break;
             }
 
-            case 'projects': {
-                const techs = {};
-                data.projects.forEach((p) => p.technologies.forEach((t2) => { techs[t2] = (techs[t2] || 0) + 1; }));
-                const entries = Object.entries(techs).sort((a, b) => b[1] - a[1]).slice(0, 4);
-                const total = entries.reduce((s, e) => s + e[1], 0) || 1;
-                const cx = w * 0.5;
-                const cy = h * 0.68;
-                const R = Math.min(w, h) * 0.13;
-                const sweep = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.5) / 1.2)));
-                let a0 = -Math.PI / 2;
-                const lw = Math.min(w, h) * 0.03;
-
-                entries.forEach(([name, count]) => {
-                    const frac = count / total;
-                    const a1 = a0 + frac * Math.PI * 2 * sweep;
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, R, a0, a1);
-                    ctx.strokeStyle = hex;
-                    ctx.lineWidth = lw;
-                    ctx.stroke();
-                    a0 = a0 + frac * Math.PI * 2;
-                });
-
-                ctx.fillStyle = 'rgba(240, 238, 250, 0.92)';
-                ctx.font = `700 ${h * 0.042}px "Space Grotesk", "Segoe UI", sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.fillText(`${data.projects.length}`, cx, cy - h * 0.005);
-                ctx.fillStyle = 'rgba(240, 238, 250, 0.6)';
-                ctx.font = `500 ${h * 0.02}px "Space Grotesk", "Segoe UI", sans-serif`;
-                ctx.fillText('PROJECTS', cx, cy + h * 0.045);
-                break;
-            }
-
-            case 'education': {
-                const rows = data.education;
-                const cx = w * 0.5;
-                const cy = h * 0.68;
-                const R = Math.min(w, h) * 0.1;
-                const p = this._easeOutCubic(Math.min(1, Math.max(0, (t - 0.5) / 1)));
-
-                ctx.beginPath();
-                ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p);
-                ctx.strokeStyle = hex;
-                ctx.lineWidth = Math.min(w, h) * 0.025;
-                ctx.stroke();
-
-                const from = rows[0] ? String(rows[0].start_date).slice(0, 4) : '—';
-                const to = rows[rows.length - 1] ? String(rows[rows.length - 1].end_date).slice(0, 4) : '—';
-                ctx.fillStyle = 'rgba(240, 238, 250, 0.85)';
-                ctx.font = `700 ${h * 0.038}px "Space Grotesk", "Segoe UI", sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.fillText(`${from} — ${to}`, cx, cy);
-                ctx.fillStyle = 'rgba(240, 238, 250, 0.6)';
-                ctx.font = `500 ${h * 0.02}px "Space Grotesk", "Segoe UI", sans-serif`;
-                ctx.fillText('EDUCATION', cx, cy + h * 0.05);
-                break;
-            }
 
             case 'contact': {
                 const cx = w * 0.5;
@@ -431,7 +337,7 @@ export class Scene3D {
                 ctx.fillStyle = 'rgba(240, 238, 250, 0.85)';
                 ctx.font = `700 ${h * 0.038}px "Space Grotesk", "Segoe UI", sans-serif`;
                 ctx.textAlign = 'center';
-                ctx.fillText(`${data.profile.years_experience}+ yrs`, cx, cy);
+                ctx.fillText(`${data.projects.length} builds`, cx, cy);
                 break;
             }
         }
@@ -678,7 +584,7 @@ export class Scene3D {
         });
     }
 
-    _createCenterOnion() {
+    _createCenterMark() {
         const geometry = new THREE.IcosahedronGeometry(0.6, 1);
         const material = new THREE.MeshStandardMaterial({
             color: 0x9b59b6,
